@@ -63,7 +63,7 @@ local lazy_plugins = {
     dependencies = { "nvim-tree/nvim-web-devicons" },
   },
   {
-    url = "refractalize/oil-git-status.nvim",
+    "refractalize/oil-git-status.nvim",
     dependencies = { "stevearc/oil.nvim" },
   },
   "vim-scripts/sudo.vim",
@@ -101,7 +101,8 @@ local lazy_plugins = {
   "lewis6991/gitsigns.nvim",
 
   -- language-specific --
-  "Olical/conjure",
+  -- Conjure moved development from the frozen master branch to main.
+  { "Olical/conjure", branch = "main" },
   { "Olical/nfnl", filetype = "fennel" },
   {
     "alexander-born/bazel.nvim",

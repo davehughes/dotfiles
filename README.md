@@ -40,3 +40,5 @@ if [ -e '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' ]; then
 fi
 # End Nix
 ```
+
+See [Codex configuration](codex/README.md) for shared defaults and local profiles.

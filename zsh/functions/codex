@@ -1,0 +1,13 @@
+# CODEX_PROFILE is a wrapper convention, not a native Codex variable.
+# An explicit CLI profile wins over the environment/default profile.
+local arg
+for arg in "$@"; do
+  case "$arg" in
+    --) break ;;
+    -p|--profile|-p?*|--profile=*)
+      command codex "$@"
+      return $?
+      ;;
+  esac
+done
+command codex --profile "${CODEX_PROFILE:-local}" "$@"

@@ -392,6 +392,19 @@ in
   home.file.".tmuxp" = { source = ./tmuxp; recursive = true; };
   home.file.".config/nvim" = { source = ./nvim; recursive = true; };
 
+  # Codex saves preferences back to its base config, so keep the shared file
+  # writable, like the Claude policy files below. Local overrides stay outside
+  # this repo and the Nix store.
+  home.file.".codex/config.toml".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/home-manager/codex/config.toml";
+
+  home.activation.codexLocalProfile = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run mkdir -p "${config.home.homeDirectory}/.codex"
+    if [[ ! -e "${config.home.homeDirectory}/.codex/local.config.toml" ]]; then
+      run touch "${config.home.homeDirectory}/.codex/local.config.toml"
+    fi
+  '';
+
   programs.zsh = {
     enable = true;
     dotDir = "${config.home.homeDirectory}/.config/zsh";
@@ -451,6 +464,7 @@ in
       fpath=(~/.config/zsh/functions "$fpath[@]")
       autoload -Uz \
         compinit \
+        codex \
         edit-interactive \
         findenv mkenv \
         kill-spotify \

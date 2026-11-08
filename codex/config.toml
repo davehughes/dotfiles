@@ -1,0 +1,8 @@
+# Shared Codex defaults. Machine-specific overrides belong in
+# ~/.codex/local.config.toml (editable, unmanaged, and outside this repo).
+[tui]
+screen_reader_detection_done = true
+alternate_screen = "never"
+
+[tui.model_availability_nux]
+"gpt-6.1-sol" = 2
