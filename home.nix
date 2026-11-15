@@ -154,8 +154,8 @@ in
     ];
 
     otherLangs = [
-      # ruby
-      rustup
+      rustc
+      cargo
       nodejs
       go
       racket
@@ -221,8 +221,8 @@ in
     # cargo install ck-search
   });
 
-  # NOTE: there's a bootstrapping problem here...
-  # home.file.".config/nix/nix.conf".source = nix/nix.conf;
+  # The initial bootstrap enables these features via NIX_CONFIG (see README).
+  home.file.".config/nix/nix.conf".source = ./nix/nix.conf;
   home.file.".config/nixpkgs/config.nix".source = nixpkgs/config.nix;
 
   home.sessionVariables = {
@@ -260,10 +260,8 @@ in
     enable = true;
     extraPackages = [ pkgs.jdk17 ];
 
-    # Nothing here uses :ruby, but vim-ai calls py3eval/:python3 directly, so it
-    # needs a python3 provider (an interpreter with pynvim). Unrelated to
-    # treesitter parsers, ruby_lsp, or the debugpy DAP adapter -- that resolves
-    # python3 from PATH, not from the provider.
+    # vim-ai calls py3eval/:python3 directly and needs a pynvim provider.
+    # The debugpy DAP adapter resolves python3 from PATH instead.
     withRuby = false;
     withPython3 = true;
 
@@ -572,7 +570,6 @@ in
         ($git_branch$git_commit)
         [](bg:#81a1c1 fg:#8fbcbb)
         $rust
-        $ruby
         $java
         $python
         $golang
@@ -617,11 +614,6 @@ in
       };
 
       rust = {
-        style = "fg:#3b4252 bg:#8fbcbb";
-        format = "[$symbol($version) ]($style)";
-      };
-
-      ruby = {
         style = "fg:#3b4252 bg:#8fbcbb";
         format = "[$symbol($version) ]($style)";
       };
@@ -677,8 +669,7 @@ in
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/home-manager/claude/tools.md";
 
   home.file.".config/zsh/scripts/rust.zsh".text = ''
-    # Load PATH and any other environment updates from rustup/cargo
-    test -f ''${HOME}/.cargo/env && source ''${HOME}/.cargo/env
+    # Rust and Cargo come from Nix; keep cargo-installed utilities available.
     path-append ''${HOME}/.cargo/bin
   '';
 

@@ -1,14 +1,5 @@
 EXPECTED_USERS=(dave)
 
-local rvm_ruby=''
-if which rvm-prompt &> /dev/null; then
-  rvm_ruby='‹$(rvm-prompt i v g)›%{$reset_color%}'
-else
-  if which rbenv &> /dev/null; then
-    rvm_ruby='‹$(rbenv version | sed -e "s/ (set.*$//")›%{$reset_color%}'
-  fi
-fi
-
 # See a legend of the 256 color values here: https://jonasjacek.github.io/colors/
 # or use the `spectrum_ls` command, which oh-my-zsh uses under the covers.
 typeset -A colors
@@ -121,11 +112,6 @@ function combined_location {
 
     # GVM (golang version) prompt
     # SEGMENTS+=("$(gvm-prompt)")
-
-    # rbenv version prompt
-    if which rbenv &> /dev/null; then
-      SEGMENTS+=("rbenv $(rbenv version-name)")
-    fi
 
     # Set location string relative to current repo and home directories
     LPATH=${PWD}

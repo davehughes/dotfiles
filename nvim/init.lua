@@ -40,7 +40,13 @@ local lazy_plugins = {
   "majutsushi/tagbar",
   "chentoast/marks.nvim",
   "vim-scripts/spacehi.vim",
-  "nvim-treesitter/nvim-treesitter",
+  {
+    "nvim-treesitter/nvim-treesitter",
+    -- main is an incompatible rewrite; our configs.setup API needs master.
+    branch = "master",
+    lazy = false,
+    build = ":TSUpdate",
+  },
   "nvim-lua/plenary.nvim",
   {
     "nvim-telescope/telescope-fzf-native.nvim",
@@ -244,33 +250,7 @@ local lazy_plugins = {
   "kristijanhusak/vim-dadbod-completion",
   "kristijanhusak/vim-dadbod-ui",
   "dermusikman/sonicpi.vim",
-  {
-    -- important: this requires lua 5.1 to be in the path and doesn't seem to know about nvim's copy;
-    -- I was able to get rocks installing by adding the lua5_1 package to my home-manager deps
-    "vhyrro/luarocks.nvim",
-    priority = 1000,
-    config = true,
-    opts = {
-      rocks = {
-        "lua-curl",
-        "nvim-nio",
-        "mimetypes",
-        "xml2lua",
-        "lpeg",
-        -- note: this currently needs to be patched, since the luarocks version has a bug
-        -- that breaks require()
-        "luajson",
-      },
-    },
-  },
-  {
-    "rest-nvim/rest.nvim",
-    ft = "http",
-    dependencies = { "luarocks.nvim" },
-    config = function()
-      require("rest-nvim").setup()
-    end,
-  },
+
 }
 
 -- Lazy doesn't support hot reloading, so we need to check if it's already been loaded
@@ -455,7 +435,6 @@ require("nvim-treesitter.configs").setup({
     "markdown",
     "nix",
     "python",
-    "ruby",
     "rust",
     "scala",
     "starlark",
@@ -494,13 +473,12 @@ require("nvim-treesitter.configs").setup({
 -- LSP configuration
 require("mason").setup()
 require("mason-nvim-dap").setup({
-  ensure_installed = { "python", "ruby" },
+  ensure_installed = { "python" },
 })
 require("mason-lspconfig").setup({
   ensure_installed = {
     "lua_ls",
     "pylsp",
-    "ruby_lsp",
     "clojure_lsp",
     "fennel_language_server",
   },
@@ -654,21 +632,6 @@ vim.lsp.config("pylsp", {
       }
     },
   },
-})
-
-vim.lsp.config("sorbet", {
-  on_attach = lsp_attach,
-  capabilities = lsp_capabilities,
-})
-
-vim.lsp.config("syntax_tree", {
-  on_attach = lsp_attach,
-  capabilities = lsp_capabilities,
-})
-
-vim.lsp.config("ruby_lsp", {
-  on_attach = lsp_attach,
-  capabilities = lsp_capabilities,
 })
 
 
@@ -873,7 +836,7 @@ require("gitsigns").setup {
 
 -- highlight trailing whitespace in certain filetypes
 vim.api.nvim_create_autocmd("FileType", {
-  pattern = { "python", "scala", "thrift", "lua", "ruby", "clojure", "fennel", "hcl", "terraform" },
+  pattern = { "python", "scala", "thrift", "lua", "clojure", "fennel", "hcl", "terraform" },
   callback = function()
     vim.fn.matchadd("Error", [[\s\+$]])
   end,

@@ -1,0 +1,13 @@
+/* Collapse the entire horizontal tab toolbar while Sidebery is open.
+ * On macOS this also hides window buttons located in that toolbar.
+ */
+#main-window:has(
+  #sidebar-box[sidebarcommand="_3c078156-979c-498b-8990-85f7987dd929_-sidebar-action"][checked="true"]
+) #TabsToolbar {
+  visibility: collapse !important;
+  min-height: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
