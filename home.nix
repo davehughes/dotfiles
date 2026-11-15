@@ -102,6 +102,7 @@ in
       gnupg
       oath-toolkit
       pwgen
+      secretive
     ];
 
     monitoring = [
@@ -238,6 +239,8 @@ in
     # Keep Claude Code's output in the normal scrollback buffer rather than the
     # terminal's alternate screen, so the session stays scrollable afterwards.
     CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN = "1";
+
+    SSH_AUTH_SOCK = "/Users/dave/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh";
 
     PKG_CONFIG_PATH = "${config.home.profileDirectory}/lib/pkgconfig";
   };
