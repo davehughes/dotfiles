@@ -49,7 +49,7 @@ Named once so rules and corrections can cite them.
 - Say "the user" vs. personalizing — "the user prefers X", not "Friedrich prefers X".
 - Teaching docs may address the reader; glossaries and specs don't.
 - Answer outside-world questions from general knowledge; don't grep the codebase for them.
-- Wrap prose in files at 100 columns.
+- Never hard-wrap prose in files: one paragraph per line, left to the viewer to wrap.
 
 Status lines: during ticket work, when state changed or the next step moved, end the reply with
 one line — `WE-168 active · next: write the migration` or `WE-152 awaiting · blocked: settle the
@@ -114,5 +114,5 @@ systems are also the best source of truth about the state of the world.
 
 Before working in one of these repos — including any worktree of it — read the note file first:
 
-- `yobilabs/source` (~/.local/share/workenv/repositories/yobilabs/source.bare and its worktrees) →
+- `critical-ai1/source` (~/.local/share/workenv/repositories/critical-ai1/source.bare and its worktrees) →
   `~/.claude/project-notes/source.md`

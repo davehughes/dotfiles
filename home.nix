@@ -118,6 +118,14 @@ in
       brotab
     ];
 
+    macApps = [
+      google-chrome
+      slack
+      signal-desktop
+      zoom-us
+      spotify
+    ];
+
     data = [
       sqlite
       duckdb
@@ -140,10 +148,11 @@ in
     ];
 
     python = [
-      python314
+      (python314.withPackages (p: with p; [
+        # Pull in additional packages (e.g. CLI utils, custom packages from python.nix):
+        ipython
+      ]))
       uv
-      # To pull in additional packages (e.g. custom packages from python.nix):
-      # (pkgs.python312.withPackages (p: with p; [ pkg1, pkg2, ... ]))
     ];
 
     lua = [
@@ -164,6 +173,7 @@ in
     infra = [
       terraform
       awscli2
+      colima
       s5cmd
       azure-storage-azcopy
       docker-compose
@@ -442,7 +452,7 @@ in
       pg-list = "dave pg-list";
       pg-edit = "$EDITOR ~/.pgpass";
 
-      ss = "source $HOME/projects/yobi-localdev/rc";
+      ss = "source $HOME/projects/localdev/rc";
     };
 
     initContent = ''
@@ -635,7 +645,6 @@ in
   # Configure programs; https://rycee.gitlab.io/home-manager/options.html to see options
   programs.git = {
     enable = true;
-    signing.key = "D9DAFC63";
     settings = {
       user.email = "d@vidhughes.com";
       user.name = "David Hughes";
@@ -674,10 +683,7 @@ in
   '';
 
   home.file.".config/zsh/scripts/golang.zsh".text = ''
-    [[ -s "''${HOME}/.gvm/scripts/gvm" ]] && source "''${HOME}/.gvm/scripts/gvm
-
-    gvm use go1.19 >> /dev/null
-    gvm pkgset use global >> /dev/null
+    # TODO: select default golang version/package set
   '';
 
   # Desktop automation

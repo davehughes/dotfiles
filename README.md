@@ -3,14 +3,24 @@ My stock dev tools and settings loadout, organized via home-manager. Use as you 
 Installation:
 -------------
 ```sh
-# if nix/home manager aren't installed:
+# if Nix isn't installed:
 sh <(curl -L https://nixos.org/nix/install)
-nix-channel --add https://github.com/nix-community/home-manager/archive/master.tar.gz home-manager
-nix-shell '<home-manager>' -A install
 
 git clone https://github.com/davehughes/dotfiles ~/.config/home-manager
-home-manager switch
+cd ~/.config/home-manager
+
+# Bootstrap using the Home Manager version pinned by this flake.
+# On the Intel Mac (dsh-mbp), replace home-manager with home-manager-intel.
+# Export so Home Manager's child Nix commands inherit these features too.
+export NIX_CONFIG="${NIX_CONFIG:-}
+extra-experimental-features = nix-command flakes"
+nix run \
+  --inputs-from . home-manager -- switch --flake .
 ```
+
+The channel installer (`nix-shell '<home-manager>' -A install`) loads `home.nix`
+directly, bypassing the flake that supplies its required `nixpkgs` argument.
+If that installer already failed, run the bootstrap command above from this repo.
 
 Layers:
 -------
@@ -25,7 +35,7 @@ Updating:
 ---------
 ```
 nix flake update
-hm switch
+hm switch --flake ~/.config/home-manager
 ```
 
 Recovering:
