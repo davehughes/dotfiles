@@ -2,7 +2,9 @@
   config,
   lib,
   nixpkgs,
-  system, 
+  signingKey,
+  allowedSigningKeys,
+  system,
   pkgs ? import <nixpkgs> {},
   # (builtins.fetchTarball {
   #   url = "https://github.com/NixOS/nixpkgs/archive/nixos-24.05.tar.gz";
@@ -648,12 +650,23 @@ in
     settings = {
       user.email = "d@vidhughes.com";
       user.name = "David Hughes";
-      commit.gpgSign = true;
-      tag.gpgSign = true;
       init.defaultBranch = "main";
       rebase.autosquash = true;
+      gpg.ssh.allowedSignersFile = "${config.xdg.configHome}/git/allowed_signers";
+    };
+    # A literal key, not a path: Secretive's agent (SSH_AUTH_SOCK) holds the private half.
+    signing = {
+      format = "ssh";
+      key = if signingKey == null then null else "key::${signingKey}";
+      signByDefault = signingKey != null;
     };
   };
+
+  # Hand-rolled: signing.allowedSigners is missing from home-manager 26.05 (Intel)
+  xdg.configFile."git/allowed_signers".text = lib.concatMapStrings
+    (key: lib.concatMapStrings (email: ''${email} namespaces="git" ${key}'' + "\n")
+      [ "d@vidhughes.com" "dave@critical.ai" ])
+    allowedSigningKeys;
 
   # Language environment zsh hooks
   home.file.".irbrc".source = ./irbrc;

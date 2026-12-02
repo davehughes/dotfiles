@@ -23,19 +23,27 @@
 
   outputs = { nixpkgs, home-manager, nixpkgs-intel, home-manager-intel, ... }:
     let
-      mkHome = nixpkgs: home-manager: system: home-manager.lib.homeManagerConfiguration {
+      # Git signing keys; Secretive keeps each in one Mac's Secure Enclave
+      signingKeys = {
+        dave = "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBHHjo5DyOfZQ7qCD8+RHOqx7P8tJ3doP16vr6Ftcz/lVTv46jZnb+bcnPR493xAzZX+mqfmqzONCzAKTak5JMvo=";
+      };
+
+      mkHome = nixpkgs: home-manager: system: signingKey: home-manager.lib.homeManagerConfiguration {
         pkgs = nixpkgs.legacyPackages.${system};
 
         # Specify your home configuration modules here, for example,
         # the path to your home.nix.
         modules = [ ./home.nix ];
-        extraSpecialArgs = { inherit nixpkgs; };
+        extraSpecialArgs = {
+          inherit nixpkgs signingKey;
+          allowedSigningKeys = builtins.attrValues signingKeys;
+        };
       };
     in {
       # home-manager prefers "user@hostname" over "user" when both exist
-      homeConfigurations."dave" = mkHome nixpkgs home-manager "aarch64-darwin";
+      homeConfigurations."dave" = mkHome nixpkgs home-manager "aarch64-darwin" signingKeys.dave;
       # Intel MacBook Pro
-      homeConfigurations."dave@dsh-mbp" = mkHome nixpkgs-intel home-manager-intel "x86_64-darwin";
+      homeConfigurations."dave@dsh-mbp" = mkHome nixpkgs-intel home-manager-intel "x86_64-darwin" null;
 
       # Custom packages from ./pkgs, exposed so `nix-update --flake <name>` can bump them
       packages = builtins.mapAttrs
