@@ -687,7 +687,9 @@ in
   '';
 
   # Desktop automation
-  home.file.".config/karabiner" = { source = ./karabiner; recursive = true; };
+  # Whole directory, not just karabiner.json: Karabiner saves via temp file + rename, which would replace a file symlink
+  home.file.".config/karabiner".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/home-manager/karabiner";
 
   home.file.".config/skhd/skhdrc".text = ''
     # NOTE: for this to work, the `dave` CLI tool needs to be on skhd's PATH. This can be configured in the .plist file
