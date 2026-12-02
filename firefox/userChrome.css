@@ -11,3 +11,10 @@
   padding: 0 !important;
   border: 0 !important;
 }
+
+/* Hide the sidebar header ("Tabs" + close button) for Sidebery.
+ * #sidebar-header is the legacy sidebar's; #sidebar-panel-header the revamped one's.
+ */
+#sidebar-box[sidebarcommand="_3c078156-979c-498b-8990-85f7987dd929_-sidebar-action"] :is(#sidebar-header, #sidebar-panel-header) {
+  display: none !important;
+}
