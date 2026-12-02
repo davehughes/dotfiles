@@ -95,6 +95,7 @@ in
     networking = [
       curl
       wget
+      rsync
       grpcurl
       mitmproxy
       wireshark

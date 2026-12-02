@@ -14,8 +14,7 @@ cd ~/.config/home-manager
 # Export so Home Manager's child Nix commands inherit these features too.
 export NIX_CONFIG="${NIX_CONFIG:-}
 extra-experimental-features = nix-command flakes"
-nix run \
-  --inputs-from . home-manager -- switch --flake .
+nix run --inputs-from . home-manager -- switch --flake .
 ```
 
 The channel installer (`nix-shell '<home-manager>' -A install`) loads `home.nix`
@@ -30,25 +29,9 @@ Layers:
 + shell -> zsh + [Starship](https://starship.rs)-based prompt theme
 + editor (nvim)
 
-
 Updating:
 ---------
 ```
 nix flake update
 hm switch --flake ~/.config/home-manager
 ```
-
-Recovering:
------------
-Because OSX is horrendous dogshit, system upgrades love to overwrite essential sections of the system
-default rc files, including the bits that we need for home-manager to work. (Re)add the following lines
-to restore:
-```
-# Nix
-if [ -e '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' ]; then
-  . '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'
-fi
-# End Nix
-```
-
-See [Codex configuration](codex/README.md) for shared defaults and local profiles.
